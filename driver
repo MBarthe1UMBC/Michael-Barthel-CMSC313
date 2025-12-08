@@ -1,0 +1,362 @@
+	.file	"homework3.c"
+	.text
+	.globl	matmult
+	.type	matmult, @function
+matmult:
+.LFB0:
+	.cfi_startproc
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	movq	%rdi, -24(%rbp)
+	movq	%rsi, -32(%rbp)
+	movq	%rdx, -40(%rbp)
+	movl	$0, -4(%rbp)
+	jmp	.L2
+.L5:
+	movl	$0, -8(%rbp)
+	jmp	.L3
+.L4:
+	movl	-4(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	salq	$2, %rax
+	movq	%rax, %rdx
+	movq	-32(%rbp), %rax
+	addq	%rax, %rdx
+	movl	-8(%rbp), %eax
+	cltq
+	movl	(%rdx,%rax,4), %esi
+	movl	-8(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	salq	$2, %rax
+	movq	%rax, %rdx
+	movq	-40(%rbp), %rax
+	addq	%rax, %rdx
+	movl	-4(%rbp), %eax
+	cltq
+	movl	(%rdx,%rax,4), %ecx
+	movl	-4(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	salq	$2, %rax
+	movq	%rax, %rdx
+	movq	-24(%rbp), %rax
+	leaq	(%rdx,%rax), %rdi
+	imull	%ecx, %esi
+	movl	%esi, %edx
+	movl	-8(%rbp), %eax
+	cltq
+	movl	%edx, (%rdi,%rax,4)
+	addl	$1, -8(%rbp)
+.L3:
+	cmpl	$2, -8(%rbp)
+	jle	.L4
+	addl	$1, -4(%rbp)
+.L2:
+	cmpl	$2, -4(%rbp)
+	jle	.L5
+	nop
+	nop
+	popq	%rbp
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	matmult, .-matmult
+	.globl	matadd
+	.type	matadd, @function
+matadd:
+.LFB1:
+	.cfi_startproc
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	movq	%rdi, -24(%rbp)
+	movq	%rsi, -32(%rbp)
+	movq	%rdx, -40(%rbp)
+	movl	$0, -4(%rbp)
+	jmp	.L7
+.L10:
+	movl	$0, -8(%rbp)
+	jmp	.L8
+.L9:
+	movl	-4(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	salq	$2, %rax
+	movq	%rax, %rdx
+	movq	-32(%rbp), %rax
+	addq	%rax, %rdx
+	movl	-8(%rbp), %eax
+	cltq
+	movl	(%rdx,%rax,4), %esi
+	movl	-4(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	salq	$2, %rax
+	movq	%rax, %rdx
+	movq	-40(%rbp), %rax
+	addq	%rax, %rdx
+	movl	-8(%rbp), %eax
+	cltq
+	movl	(%rdx,%rax,4), %ecx
+	movl	-4(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	salq	$2, %rax
+	movq	%rax, %rdx
+	movq	-24(%rbp), %rax
+	addq	%rax, %rdx
+	addl	%esi, %ecx
+	movl	-8(%rbp), %eax
+	cltq
+	movl	%ecx, (%rdx,%rax,4)
+	addl	$1, -8(%rbp)
+.L8:
+	cmpl	$2, -8(%rbp)
+	jle	.L9
+	addl	$1, -4(%rbp)
+.L7:
+	cmpl	$2, -4(%rbp)
+	jle	.L10
+	nop
+	nop
+	popq	%rbp
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	matadd, .-matadd
+	.section	.rodata
+.LC0:
+	.string	"A = |"
+.LC1:
+	.string	"    ["
+.LC2:
+	.string	"%d "
+.LC3:
+	.string	"| "
+.LC4:
+	.string	"] "
+.LC5:
+	.string	"B = |"
+.LC6:
+	.string	"D = |"
+	.text
+	.globl	main
+	.type	main, @function
+main:
+.LFB2:
+	.cfi_startproc
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	subq	$208, %rsp
+	movl	$1, -64(%rbp)
+	movl	$2, -60(%rbp)
+	movl	$3, -56(%rbp)
+	movl	$4, -52(%rbp)
+	movl	$5, -48(%rbp)
+	movl	$6, -44(%rbp)
+	movl	$7, -40(%rbp)
+	movl	$8, -36(%rbp)
+	movl	$9, -32(%rbp)
+	movl	$1, -112(%rbp)
+	movl	$2, -108(%rbp)
+	movl	$0, -104(%rbp)
+	movl	$3, -100(%rbp)
+	movl	$4, -96(%rbp)
+	movl	$5, -92(%rbp)
+	movl	$0, -88(%rbp)
+	movl	$6, -84(%rbp)
+	movl	$7, -80(%rbp)
+	pxor	%xmm0, %xmm0
+	movaps	%xmm0, -160(%rbp)
+	movaps	%xmm0, -144(%rbp)
+	movd	%xmm0, -128(%rbp)
+	pxor	%xmm0, %xmm0
+	movaps	%xmm0, -208(%rbp)
+	movaps	%xmm0, -192(%rbp)
+	movd	%xmm0, -176(%rbp)
+	movl	$0, -4(%rbp)
+	jmp	.L12
+.L19:
+	cmpl	$1, -4(%rbp)
+	jne	.L13
+	movl	$.LC0, %edi
+	movl	$0, %eax
+	call	printf
+	jmp	.L14
+.L13:
+	movl	$.LC1, %edi
+	movl	$0, %eax
+	call	printf
+.L14:
+	movl	$0, -8(%rbp)
+	jmp	.L15
+.L16:
+	movl	-8(%rbp), %eax
+	movslq	%eax, %rcx
+	movl	-4(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	addq	%rcx, %rax
+	movl	-64(%rbp,%rax,4), %eax
+	movl	%eax, %esi
+	movl	$.LC2, %edi
+	movl	$0, %eax
+	call	printf
+	addl	$1, -8(%rbp)
+.L15:
+	cmpl	$2, -8(%rbp)
+	jle	.L16
+	cmpl	$1, -4(%rbp)
+	jne	.L17
+	movl	$.LC3, %edi
+	call	puts
+	jmp	.L18
+.L17:
+	movl	$.LC4, %edi
+	call	puts
+.L18:
+	addl	$1, -4(%rbp)
+.L12:
+	cmpl	$2, -4(%rbp)
+	jle	.L19
+	movl	$0, -12(%rbp)
+	jmp	.L20
+.L27:
+	cmpl	$1, -12(%rbp)
+	jne	.L21
+	movl	$.LC5, %edi
+	movl	$0, %eax
+	call	printf
+	jmp	.L22
+.L21:
+	movl	$.LC1, %edi
+	movl	$0, %eax
+	call	printf
+.L22:
+	movl	$0, -16(%rbp)
+	jmp	.L23
+.L24:
+	movl	-16(%rbp), %eax
+	movslq	%eax, %rcx
+	movl	-12(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	addq	%rcx, %rax
+	movl	-112(%rbp,%rax,4), %eax
+	movl	%eax, %esi
+	movl	$.LC2, %edi
+	movl	$0, %eax
+	call	printf
+	addl	$1, -16(%rbp)
+.L23:
+	cmpl	$2, -16(%rbp)
+	jle	.L24
+	cmpl	$1, -12(%rbp)
+	jne	.L25
+	movl	$.LC3, %edi
+	call	puts
+	jmp	.L26
+.L25:
+	movl	$.LC4, %edi
+	call	puts
+.L26:
+	addl	$1, -12(%rbp)
+.L20:
+	cmpl	$2, -12(%rbp)
+	jle	.L27
+	leaq	-112(%rbp), %rdx
+	leaq	-64(%rbp), %rcx
+	leaq	-160(%rbp), %rax
+	movq	%rcx, %rsi
+	movq	%rax, %rdi
+	call	matmult
+	leaq	-64(%rbp), %rdx
+	leaq	-160(%rbp), %rcx
+	leaq	-208(%rbp), %rax
+	movq	%rcx, %rsi
+	movq	%rax, %rdi
+	call	matadd
+	movl	$0, -20(%rbp)
+	jmp	.L28
+.L35:
+	cmpl	$1, -20(%rbp)
+	jne	.L29
+	movl	$.LC6, %edi
+	movl	$0, %eax
+	call	printf
+	jmp	.L30
+.L29:
+	movl	$.LC1, %edi
+	movl	$0, %eax
+	call	printf
+.L30:
+	movl	$0, -24(%rbp)
+	jmp	.L31
+.L32:
+	movl	-24(%rbp), %eax
+	movslq	%eax, %rcx
+	movl	-20(%rbp), %eax
+	movslq	%eax, %rdx
+	movq	%rdx, %rax
+	addq	%rax, %rax
+	addq	%rdx, %rax
+	addq	%rcx, %rax
+	movl	-208(%rbp,%rax,4), %eax
+	movl	%eax, %esi
+	movl	$.LC2, %edi
+	movl	$0, %eax
+	call	printf
+	addl	$1, -24(%rbp)
+.L31:
+	cmpl	$2, -24(%rbp)
+	jle	.L32
+	cmpl	$1, -20(%rbp)
+	jne	.L33
+	movl	$.LC3, %edi
+	call	puts
+	jmp	.L34
+.L33:
+	movl	$.LC4, %edi
+	call	puts
+.L34:
+	addl	$1, -20(%rbp)
+.L28:
+	cmpl	$2, -20(%rbp)
+	jle	.L35
+	movl	$0, %eax
+	leave
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	main, .-main
+	.ident	"GCC: (GNU) 14.2.1 20240801 (Red Hat 14.2.1-1)"
+	.section	.note.GNU-stack,"",@progbits
